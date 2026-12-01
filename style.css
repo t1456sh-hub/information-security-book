@@ -1,0 +1,260 @@
+
+:root{
+  --ink:#172033;
+  --muted:#667085;
+  --blue:#1769e0;
+  --blue-dark:#0b2f68;
+  --paper:#fbfaf7;
+  --paper-2:#f2f5fa;
+  --line:#dce3ee;
+  --accent:#e7f0ff;
+  --shadow:0 22px 60px rgba(19,40,72,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:#e9eef5;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.75;
+  animation:bookIn .45s ease both;
+}
+body.page-leave{animation:bookOut .22s ease both}
+a{color:inherit}
+@keyframes bookIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes bookOut{to{opacity:0;transform:translateY(-6px)}}
+
+.cover{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:34px;
+  background:
+    radial-gradient(circle at 75% 20%,rgba(54,128,255,.28),transparent 30%),
+    linear-gradient(135deg,#061325 0%,#0a1f3e 48%,#07111f 100%);
+}
+.cover-book{
+  width:min(1100px,100%);
+  min-height:min(720px,calc(100vh - 68px));
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:26px;
+  background:rgba(255,255,255,.055);
+  box-shadow:0 40px 100px rgba(0,0,0,.38);
+  backdrop-filter:blur(8px);
+}
+.cover-copy{
+  padding:clamp(38px,6vw,82px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  color:#fff;
+}
+.kicker{
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-size:.76rem;
+  color:#8fc1ff;
+  font-weight:700;
+}
+.cover h1{
+  margin:22px 0 18px;
+  font:700 clamp(3rem,6vw,5.8rem)/.98 Georgia,"Times New Roman",serif;
+  letter-spacing:-.045em;
+}
+.cover .subtitle{
+  max-width:530px;
+  color:#c7d6eb;
+  font:italic 1.15rem/1.6 Georgia,"Times New Roman",serif;
+}
+.cover-meta{
+  margin-top:40px;
+  color:#aabbd3;
+  font-size:.92rem;
+}
+.cover-art{
+  min-height:100%;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 45%,rgba(67,151,255,.38),transparent 25%),
+    linear-gradient(150deg,#0d2850,#061222);
+}
+.cover-art:before,.cover-art:after{
+  content:"";
+  position:absolute;
+  inset:9%;
+  border:1px solid rgba(92,163,255,.28);
+  transform:rotate(12deg);
+  border-radius:28px;
+}
+.cover-art:after{inset:20%;transform:rotate(-12deg);border-radius:50%}
+.shield{
+  position:absolute;
+  left:50%;top:50%;
+  width:220px;height:250px;
+  transform:translate(-50%,-50%);
+  clip-path:polygon(50% 0,92% 15%,86% 62%,72% 82%,50% 100%,28% 82%,14% 62%,8% 15%);
+  background:linear-gradient(150deg,#d9ecff,#4f9dff 52%,#123f8d);
+  box-shadow:0 0 80px rgba(83,158,255,.55);
+}
+.shield:after{
+  content:"";
+  position:absolute;
+  width:70px;height:90px;
+  left:75px;top:72px;
+  border:7px solid #071a38;
+  border-radius:40px 40px 18px 18px;
+}
+.cover-button{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  width:max-content;
+  margin-top:32px;
+  padding:14px 24px;
+  border-radius:999px;
+  color:#07152a;
+  background:#fff;
+  font-weight:800;
+  text-decoration:none;
+  transition:.2s ease;
+}
+.cover-button:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.22)}
+
+.book-page{
+  width:min(1100px,calc(100% - 34px));
+  margin:34px auto;
+  min-height:calc(100vh - 68px);
+  padding:clamp(30px,5vw,72px);
+  background:var(--paper);
+  box-shadow:var(--shadow);
+  border-radius:20px;
+}
+.page-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.back-link{
+  color:var(--blue-dark);
+  text-decoration:none;
+  font-weight:700;
+}
+.book-label{
+  font-size:.78rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.page-title{
+  margin:48px 0 10px;
+  font:700 clamp(2.8rem,6vw,5.4rem)/1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.04em;
+}
+.lead{
+  max-width:760px;
+  color:var(--muted);
+  font-size:1.08rem;
+}
+.contents-list{
+  margin:46px 0 0;
+  padding:0;
+  list-style:none;
+  border-top:1px solid var(--line);
+}
+.contents-list li{border-bottom:1px solid var(--line)}
+.contents-list a{
+  display:grid;
+  grid-template-columns:80px 1fr auto;
+  gap:20px;
+  align-items:center;
+  padding:23px 6px;
+  text-decoration:none;
+  transition:.18s ease;
+}
+.contents-list a:hover{padding-left:14px;background:#f4f7fb}
+.contents-num{font:700 1.8rem Georgia,serif;color:var(--blue)}
+.contents-name{font:700 1.25rem Georgia,serif}
+.contents-desc{color:var(--muted);font-size:.92rem}
+.arrow{font-size:1.5rem;color:var(--blue)}
+
+.chapter-head{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:40px;
+  align-items:center;
+  margin:46px 0 50px;
+}
+.chapter-num{
+  color:var(--blue);
+  font-weight:800;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.chapter-title{
+  margin:12px 0 0;
+  font:700 clamp(2.5rem,5vw,4.8rem)/1.04 Georgia,"Times New Roman",serif;
+  letter-spacing:-.04em;
+}
+.illustration{
+  min-height:250px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#edf4ff,#dceaff);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  position:relative;
+}
+.illustration svg{width:78%;max-width:330px}
+.content{
+  max-width:790px;
+  font-size:1.04rem;
+}
+.content h2{
+  margin:48px 0 12px;
+  font:700 2rem/1.2 Georgia,"Times New Roman",serif;
+}
+.content h3{
+  margin:32px 0 8px;
+  font:700 1.25rem/1.3 Georgia,"Times New Roman",serif;
+}
+.content p{margin:0 0 18px}
+.content ul,.content ol{padding-left:24px}
+.note{
+  margin:34px 0;
+  padding:24px 28px;
+  border-left:4px solid var(--blue);
+  background:var(--accent);
+  border-radius:0 14px 14px 0;
+}
+.note strong{display:block;margin-bottom:4px}
+.chapter-nav{
+  margin-top:60px;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+}
+.chapter-nav a{
+  text-decoration:none;
+  color:var(--blue-dark);
+  font-weight:800;
+}
+@media(max-width:780px){
+  .cover{padding:12px}
+  .cover-book{grid-template-columns:1fr;min-height:calc(100vh - 24px)}
+  .cover-art{min-height:300px;order:-1}
+  .cover h1{font-size:3.2rem}
+  .book-page{width:calc(100% - 20px);margin:10px auto;min-height:calc(100vh - 20px);padding:28px 22px}
+  .chapter-head{grid-template-columns:1fr}
+  .contents-list a{grid-template-columns:50px 1fr auto}
+  .contents-desc{display:none}
+}
